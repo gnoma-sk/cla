@@ -71,6 +71,16 @@ Naše nástroje alebo GitHub Actions:
 3. porovnajú ho so zoznamom hashov v tomto repozitári,
 4. ak sa zhoduje → **CLA je platné**.
 
+### ✅ Automatická kontrola pull requestov
+
+Workflow `Verify Contributor Hash` beží pri každom pull requeste do `main`, ktorý upravuje `contributors.json` alebo `contributors.txt`.
+
+- zistí GitHub username autora PR,
+- vygeneruje z neho SHA-256 hash,
+- overí, že všetky novopridané položky v zoznamoch prispievateľov zodpovedajú tomuto hash-u.
+
+Ak hash nesedí, GitHub Action zlyhá a pull request nie je možné zlúčiť, kým sa nezapíše správna hodnota.
+
 ---
 
 ## 🛡️ Ochrana súkromia
