@@ -35,16 +35,8 @@ echo -n "GitHubUsername" | openssl sha256
 ### 🔹 Linux / macOS (terminál)
 
 ```sh
-echo -n "GitHubUsername" | sha256sum
+echo -n "GitHubUsername" | sha256sum | awk '{ print $1 }'
 ```
-
-Výstup bude vyzerať napr.:
-
-```
-f4c3b5678c9a...  -
-```
-
-Použi iba hex hash (časť pred medzerou).
 
 ---
 
